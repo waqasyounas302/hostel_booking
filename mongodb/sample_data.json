@@ -1,0 +1,13 @@
+[
+    {
+        "room_no":"101",
+        "type":"Deluxe",
+        "price":"5000"
+    },
+
+    {
+        "room_no":"102",
+        "type":"Standard",
+        "price":"3000"
+    }
+]
