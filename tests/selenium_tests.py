@@ -26,13 +26,13 @@ def test_homepage_loads():
 def test_add_room():
     driver = get_driver()
     driver.get(f"{BASE_URL}/add_room.html")
-    time.sleep(10)
+    time.sleep(5)
 
     driver.find_element(By.ID, "room_no").send_keys("999")
     driver.find_element(By.ID, "price").send_keys("3000")
 
     driver.find_element(By.XPATH, "//button[contains(text(),'Add Room')]").click()
-    time.sleep(10)
+    time.sleep(5)
 
     success = driver.find_element(By.ID, "success-msg")
     assert success.is_displayed()
@@ -43,7 +43,7 @@ def test_add_room():
 def test_rooms_table_visible():
     driver = get_driver()
     driver.get(BASE_URL)
-    time.sleep(10)
+    time.sleep(5)
 
     table = driver.find_element(By.TAG_NAME, "table")
     assert table.is_displayed()
@@ -54,13 +54,13 @@ def test_rooms_table_visible():
 def test_navigate_to_bookings():
     driver = get_driver()
     driver.get(BASE_URL)
-    time.sleep(10)
+    time.sleep(5)
 
     driver.find_element(By.XPATH, "//a[contains(text(),'Bookings')]").click()
-    time.sleep(10)
+    time.sleep(5)
 
     assert "bookings" in driver.current_url or "Booking" in driver.page_source
-    print("✅ Test 4 PASSED: Navigation to bookings page works")
+    print(" Test 4 PASSED: Navigation to bookings page works")
     driver.quit()
 
 # ── Test 5: API Responds Correctly ──────────────────────────
@@ -78,14 +78,14 @@ def open_for_manual_browse():
     driver = get_driver()
     driver.get(BASE_URL)
     print("\n Browser is open on your Hotel Booking App!")
-    print("👉 You can now:")
+    print(" You can now:")
     print("   - View Rooms")
     print("   - Check Bookings")
     print("   - Browse any page freely")
     print("\n Press ENTER in terminal when you want to close browser...")
     input()
     driver.quit()
-    print("👋 Browser closed. Goodbye!")
+    print(" Browser closed. Goodbye!")
 
 # ── Main ─────────────────────────────────────────────────────
 if __name__ == "__main__":
